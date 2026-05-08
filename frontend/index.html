@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weggo — Second Hand Marketplace</title>
+
+  <!-- Fonts (feel free to swap later) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#home" aria-label="Weggo Home">
+        <span class="brand__text">Weggo</span>
+      </a>
+
+      <div class="topbar__search">
+        <span class="icon icon--muted" aria-hidden="true">
+          <!-- magnifier -->
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Search for anything..." aria-label="Search for anything"/>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="lang" id="langBtn" type="button" title="Language">
+          <span class="icon" aria-hidden="true">
+            <!-- globe -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M2 12h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 2c3.5 2.7 3.5 16.6 0 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 2c-3.5 2.7-3.5 16.6 0 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="lang__text">عربي</span>
+        </button>
+
+        <button class="btn btn--outline btn--pill" id="browseBtn" type="button">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Browse
+        </button>
+
+        <a class="btn btn--ghost btn--pill" href="#sell" id="sellBtn">
+          Sell
+        </a>
+
+        <button class="iconbtn" id="favoritesBtn" type="button" title="Favorites">
+          <span class="icon" aria-hidden="true">
+            <!-- heart -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7-4.6-9.3-8.7C.7 8.9 2.6 5.5 6 5.2c1.9-.2 3.6.7 4.5 2 .9-1.3 2.6-2.2 4.5-2 3.4.3 5.3 3.7 3.3 7.1C19 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <button class="iconbtn" id="accountBtn" type="button" title="Account">
+          <span class="icon" aria-hidden="true">
+            <!-- user -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <button class="iconbtn" id="logoutBtn" type="button" title="Logout">
+          <span class="icon" aria-hidden="true">
+            <!-- logout arrow -->
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M10 17H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Browse dropdown (simple) -->
+  <div class="browse" id="browseMenu" aria-hidden="true">
+    <div class="browse__panel glass">
+      <div class="browse__head">
+        <div class="browse__title">Browse Categories</div>
+        <button class="iconbtn" id="browseClose" type="button" aria-label="Close">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="browse__grid" id="browseGrid"></div>
+    </div>
+  </div>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="pill pill--soft">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l1.2 3.5L17 8l-3.8 1.5L12 13l-1.2-3.5L7 8l3.8-1.5L12 3Z" fill="currentColor" opacity=".9"/>
+                <path d="M18.5 12.2l.8 2.3 2.4.9-2.4.9-.8 2.3-.8-2.3-2.4-.9 2.4-.9.8-2.3Z" fill="currentColor" opacity=".9"/>
+              </svg>
+            </span>
+            AI-Powered Marketplace
+          </div>
+
+          <h1 class="hero__title">
+            <span>Your Way to Go</span>
+            <span class="hero__titleAccent">Second Hand</span>
+          </h1>
+
+          <p class="hero__sub">
+            <span class="hero__arabic">اشترى وبيع بسهولة</span> - Your AI assistant helps you find perfect deals and<br/>
+            price items intelligently
+          </p>
+
+          <div class="hero__cta">
+            <button class="btn btn--primary btn--xl" id="startExploringBtn">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Start Exploring
+            </button>
+
+            <button class="btn btn--outline btn--xl" id="sellNowBtn">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3l1.2 3.5L17 8l-3.8 1.5L12 13l-1.2-3.5L7 8l3.8-1.5L12 3Z" fill="currentColor"/>
+                  <path d="M18.5 12.2l.8 2.3 2.4.9-2.4.9-.8 2.3-.8-2.3-2.4-.9 2.4-.9.8-2.3Z" fill="currentColor"/>
+                </svg>
+              </span>
+              Sell Now
+            </button>
+          </div>
+
+          <div class="hero__features">
+            <div class="feature">
+              <div class="feature__icon feature__icon--blue">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3L12 2Z" fill="white"/>
+                    <path d="M19 11l.8 2.5 2.5.8-2.5.8L19 18l-.8-2.5-2.5-.8 2.5-.8L19 11Z" fill="white" opacity=".9"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="feature__title">AI Assistant</div>
+              <div class="feature__desc">Smart recommendations<br/>tailored to your<br/>preferences</div>
+            </div>
+
+            <div class="feature">
+              <div class="feature__icon feature__icon--orange">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 15l5-5 4 4 7-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 7h3v3" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="feature__title">Smart Pricing</div>
+              <div class="feature__desc">AI-powered pricing<br/>suggestions for optimal<br/>deals</div>
+            </div>
+
+            <div class="feature">
+              <div class="feature__icon feature__icon--purple">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2l7 4v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="feature__title">Safe &amp; Secure</div>
+              <div class="feature__desc">Protected transactions<br/>with verified sellers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right side stacked cards -->
+        <div class="hero__cards" aria-hidden="true">
+          <div class="miniCard miniCard--big">
+            <div class="miniCard__img">
+              <div class="miniCard__thumb miniCard__thumb--iphone" aria-hidden="true"></div>
+              <button class="miniCard__like" type="button" tabindex="-1" aria-hidden="true">
+                <span class="icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s-7-4.6-9.3-8.7C.7 8.9 2.6 5.5 6 5.2c1.9-.2 3.6.7 4.5 2 .9-1.3 2.6-2.2 4.5-2 3.4.3 5.3 3.7 3.3 7.1C19 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="miniCard__body">
+              <div class="miniCard__title">iPhone 13 Pro Max 256GB</div>
+              <div class="miniCard__row">
+                <span class="miniCard__meta">Cairo, Nasr City</span>
+                <span class="miniCard__rating">
+                  <span class="star">★</span> 4.8 <span class="ok">✓</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="miniCard miniCard--mid">
+            <div class="miniCard__img">
+              <div class="miniCard__thumb miniCard__thumb--sofa" aria-hidden="true"></div>
+              <button class="miniCard__like" type="button" tabindex="-1" aria-hidden="true">
+                <span class="icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s-7-4.6-9.3-8.7C.7 8.9 2.6 5.5 6 5.2c1.9-.2 3.6.7 4.5 2 .9-1.3 2.6-2.2 4.5-2 3.4.3 5.3 3.7 3.3 7.1C19 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="miniCard__body">
+              <div class="miniCard__title">Designer Leather Sofa</div>
+              <div class="miniCard__row">
+                <span class="miniCard__meta">Alexandria, Smouha</span>
+                <span class="miniCard__tag">Good</span>
+              </div>
+              <div class="miniCard__price">12,000 EGP</div>
+            </div>
+          </div>
+
+          <div class="miniCard miniCard--small">
+            <div class="miniCard__img miniCard__img--small">
+              <div class="miniCard__thumb miniCard__thumb--tesla" aria-hidden="true"></div>
+              <button class="miniCard__like" type="button" tabindex="-1" aria-hidden="true">
+                <span class="icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s-7-4.6-9.3-8.7C.7 8.9 2.6 5.5 6 5.2c1.9-.2 3.6.7 4.5 2 .9-1.3 2.6-2.2 4.5-2 3.4.3 5.3 3.7 3.3 7.1C19 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="miniCard__body">
+              <div class="miniCard__title miniCard__title--sm">Tesla Model 3 2022</div>
+              <div class="miniCard__row">
+                <span class="miniCard__meta">Alexandria, Smouha</span>
+                <span class="miniCard__tag miniCard__tag--blue">Excellent</span>
+              </div>
+              <div class="miniCard__row miniCard__row--bottom">
+                <div class="miniCard__price miniCard__price--sm">850,000 EGP</div>
+                <div class="miniCard__rating miniCard__rating--sm"><span class="star">★</span> 4.7 <span class="ok">✓</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONALIZED -->
+    <section class="section section--airy" id="personalized">
+      <div class="container">
+
+        <div class="aiSearchCallout">
+          <div class="aiSearchCallout__icon">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3L12 2Z" fill="white"/>
+                <path d="M19 11l.8 2.5 2.5.8-2.5.8L19 18l-.8-2.5-2.5-.8 2.5-.8L19 11Z" fill="white" opacity=".9"/>
+              </svg>
+            </span>
+          </div>
+          <div class="aiSearchCallout__text">
+            <div class="aiSearchCallout__title">Can't find what you're looking for?</div>
+            <div class="aiSearchCallout__sub">Use our AI-powered search to find anything</div>
+            <button class="link" id="tryAiSearchBtn" type="button">Try AI Search</button>
+          </div>
+        </div>
+
+        <div class="sectionHead">
+          <div class="pill pill--gradient">
+            <span class="pill__dot pill__dot--left"></span>
+            AI-Powered Recommendations
+            <span class="pill__dot pill__dot--right"></span>
+          </div>
+          <h2 class="sectionTitle">
+            <span class="sectionTitle__accent">Personalized</span><br/>
+            Just for You
+          </h2>
+          <p class="sectionDesc">
+            Discover items tailored to your taste using our advanced AI algorithm that learns from<br/>
+            your preferences
+          </p>
+        </div>
+
+        <div class="tabRow" id="feedTabs">
+          <button class="tabCard is-active" data-tab="forYou" type="button">
+            <div class="tabCard__icon tabCard__icon--blue">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3L12 2Z" fill="white"/>
+                </svg>
+              </span>
+            </div>
+            <div class="tabCard__txt">
+              <div class="tabCard__title">For You</div>
+              <div class="tabCard__sub">AI-curated just for you</div>
+            </div>
+          </button>
+
+          <button class="tabCard" data-tab="trending" type="button">
+            <div class="tabCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 15l6-6 4 4 4-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="tabCard__txt">
+              <div class="tabCard__title">Trending</div>
+              <div class="tabCard__sub">What's hot right now</div>
+            </div>
+          </button>
+
+          <button class="tabCard" data-tab="nearby" type="button">
+            <div class="tabCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M12 10.5a2 2 0 1 0-2-2 2 2 0 0 0 2 2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+            </div>
+            <div class="tabCard__txt">
+              <div class="tabCard__title">Nearby</div>
+              <div class="tabCard__sub">Close to your location</div>
+            </div>
+          </button>
+
+          <button class="tabCard" data-tab="all" type="button">
+            <div class="tabCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="tabCard__txt">
+              <div class="tabCard__title">All Items</div>
+              <div class="tabCard__sub">Browse everything</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="viewModeRow">
+          <span class="viewModeRow__label">View Mode:</span>
+          <div class="segmented" id="viewMode">
+            <button class="segmented__btn is-active" data-mode="carousel" type="button">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 12h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Carousel
+            </button>
+            <button class="segmented__btn" data-mode="grid" type="button">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              Grid
+            </button>
+          </div>
+        </div>
+
+        <div class="listingWrap" id="listingWrap" data-mode="carousel">
+          <div class="listingRow" id="listingRow"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CATEGORY DISCOVERY -->
+    <section class="section section--airy" id="categories">
+      <div class="container">
+        <div class="sectionHead">
+          <div class="pill pill--soft">
+            <span class="pill__dot pill__dot--left"></span>
+            Explore Categories
+            <span class="pill__dot pill__dot--right"></span>
+          </div>
+          <h2 class="sectionTitle sectionTitle--xl">
+            Discover by <span class="sectionTitle__accent">Category</span>
+          </h2>
+          <p class="sectionDesc">
+            Find exactly what you're looking for with our smart categorization<br/>system
+          </p>
+        </div>
+
+        <div class="subhead">
+          <span class="subhead__icon">📈</span>
+          <span class="subhead__title">Popular This Week</span>
+        </div>
+
+        <div class="catGrid catGrid--popular" id="popularCats"></div>
+
+        <div class="subhead subhead--dot">
+          <span class="dotBullet"></span>
+          <span class="subhead__title">All Categories</span>
+        </div>
+
+        <div class="catGrid" id="allCats"></div>
+      </div>
+    </section>
+
+    <!-- PREMIUM FEATURED -->
+    <section class="section section--airy" id="premium">
+      <div class="container">
+        <div class="sectionHead">
+          <div class="pill pill--gradient">
+            <span class="pill__dot pill__dot--left"></span>
+            Premium Featured Collection
+            <span class="pill__dot pill__dot--right"></span>
+          </div>
+          <h2 class="sectionTitle">
+            <span class="sectionTitle__accent sectionTitle__accent--pink">Premium</span><br/>
+            Featured Items
+          </h2>
+          <p class="sectionDesc">
+            Handpicked by our AI from verified sellers with 4.5+ ratings - the best of the best
+          </p>
+        </div>
+
+        <div class="statRow">
+          <div class="statCard statCard--blue">
+            <div class="statCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.3l6-.9L12 3Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+            <div class="statCard__value">4.8+</div>
+            <div class="statCard__label">Average Rating</div>
+          </div>
+
+          <div class="statCard statCard--orange">
+            <div class="statCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 15l6-6 4 4 6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="statCard__value">100%</div>
+            <div class="statCard__label">Verified Sellers</div>
+          </div>
+
+          <div class="statCard statCard--pink">
+            <div class="statCard__icon">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l6 3v7c0 5-3 9-6 10-3-1-6-5-6-10V5l6-3Z" fill="currentColor"/>
+                  <path d="M10.5 12.3 9 10.8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M10.5 12.3 15.5 7.8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="statCard__value">Premium</div>
+            <div class="statCard__label">Quality Items</div>
+          </div>
+        </div>
+
+        <div class="listingWrap" data-mode="grid">
+          <div class="listingRow listingRow--grid" id="premiumRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section--airy" id="how">
+      <div class="container">
+        <div class="howTop">
+          <a class="howTop__link" href="#how">
+            <span class="howTop__spark">✦</span> How It Works
+          </a>
+        </div>
+
+        <div class="sectionHead sectionHead--tight">
+          <h2 class="sectionTitle">
+            How <span class="sectionTitle__accent">Weggo</span> Works
+          </h2>
+          <p class="sectionDesc">Simple, secure, and smart - 4 easy steps to buy and sell</p>
+        </div>
+
+        <div class="howRow">
+          <div class="howStep howStep--1">
+            <div class="howStep__badge">1</div>
+            <div class="howStep__icon howStep__icon--blue">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="white" stroke-width="2"/>
+                  <path d="M16.5 16.5 21 21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="howStep__title">Discover</div>
+            <div class="howStep__desc">
+              Use our AI assistant to find<br/>
+              exactly what you need, or<br/>
+              browse personalized<br/>
+              recommendations
+            </div>
+            <ul class="howStep__list">
+              <li>AI-Powered Search</li>
+              <li>Smart Filters</li>
+              <li>Personalized Feed</li>
+            </ul>
+            <div class="howStep__big">2M+ <span>Items</span></div>
+          </div>
+
+          <div class="howStep howStep--2">
+            <div class="howStep__badge">2</div>
+            <div class="howStep__icon howStep__icon--purple">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H11l-4.5 4V16H8a3 3 0 0 1-3-3V7Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="howStep__title">Connect</div>
+            <div class="howStep__desc">
+              Chat directly with sellers, ask<br/>
+              questions, and negotiate the<br/>
+              best price
+            </div>
+            <ul class="howStep__list">
+              <li>Secure Messaging</li>
+              <li>Real-time Chat</li>
+              <li>File Sharing</li>
+            </ul>
+            <div class="howStep__big howStep__big--blue">Instant Support</div>
+          </div>
+
+          <div class="howStep howStep--3">
+            <div class="howStep__badge">3</div>
+            <div class="howStep__icon howStep__icon--green">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3L12 2Z" fill="white"/>
+                  <path d="M19 11l.8 2.5 2.5.8-2.5.8L19 18l-.8-2.5-2.5-.8 2.5-.8L19 11Z" fill="white" opacity=".9"/>
+                </svg>
+              </span>
+            </div>
+            <div class="howStep__title">Deal</div>
+            <div class="howStep__desc">
+              Arrange a safe meetup in a<br/>
+              public place and complete your<br/>
+              purchase
+            </div>
+            <ul class="howStep__list">
+              <li>Safe Meetups</li>
+              <li>Secure Payment</li>
+              <li>Escrow Service</li>
+            </ul>
+            <div class="howStep__big howStep__big--blue">100% Secure</div>
+          </div>
+
+          <div class="howStep howStep--4">
+            <div class="howStep__badge">4</div>
+            <div class="howStep__icon howStep__icon--orange">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.3l6-.9L12 3Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="howStep__title">Review</div>
+            <div class="howStep__desc">
+              Share your experience to help<br/>
+              build a trusted community
+            </div>
+            <ul class="howStep__list">
+              <li>Rate Sellers</li>
+              <li>Write Reviews</li>
+              <li>Build Trust</li>
+            </ul>
+            <div class="howStep__big howStep__big--blue">4.8★ Average</div>
+          </div>
+
+          <!-- connector dots -->
+          <div class="howDots" aria-hidden="true">
+            <span class="howDots__dot howDots__dot--1"></span>
+            <span class="howDots__dot howDots__dot--2"></span>
+            <span class="howDots__dot howDots__dot--3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">Weggo</div>
+        <div class="footer__meta">Front-end template (HTML/CSS/JS). Ready to wire to Node.js + MongoDB.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating chat bubble -->
+  <button class="chatFab" id="chatFab" aria-label="Open chat">
+    <span class="chatFab__dot" aria-hidden="true"></span>
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M5 7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H10l-5 4v-4H9a4 4 0 0 1-4-4V7Z" fill="currentColor" opacity=".2"/>
+        <path d="M5 7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H10l-5 4v-4H9a4 4 0 0 1-4-4V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Simple modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__head">
+        <div class="modal__title" id="modalTitle">AI Assistant</div>
+        <button class="iconbtn" id="modalClose" type="button" aria-label="Close">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="chatMock">
+          <div class="chatMock__bubble chatMock__bubble--bot">Tell me what you’re looking for 👋</div>
+          <div class="chatMock__bubble chatMock__bubble--user">I need a PS5 under 10k</div>
+          <div class="chatMock__bubble chatMock__bubble--bot">Got it. Showing best matches in Gaming near Cairo.</div>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <input class="chatMock__input" type="text" placeholder="Type a message..." disabled/>
+        <button class="btn btn--primary" type="button" disabled>Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <!-- Lucide icon pack (category icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
